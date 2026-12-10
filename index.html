@@ -28,6 +28,9 @@
 <script>
   (function () {
     var url = window.APP_URL || '';
+    // Номер акаунта Google на цьому телефоні (вибирається на сторінці account.html). 0 = основний.
+    var u = 0; try { u = Number(localStorage.getItem('rrr_u')) || 0; } catch (e) {}
+    if (url && u > 0) { url = url.replace('/macros/s/', '/macros/u/' + u + '/s/'); }
     var msg = document.getElementById('msg'), txt = document.getElementById('txt'), direct = document.getElementById('direct');
     if (!url) { txt.textContent = 'Адресу додатка ще не вставлено в config.js'; return; }
     direct.href = url;

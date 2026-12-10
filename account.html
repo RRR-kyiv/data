@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Облік RRR — вибір акаунта</title>
+<link rel="icon" href="icon-192.png">
+<style>
+  body { margin: 0; padding: 20px; font-family: system-ui, sans-serif; background: #1565c0; color: #fff; }
+  h2 { margin-top: 0; }
+  p { line-height: 1.4; }
+  button { display: block; width: 100%; margin: 10px 0; padding: 14px; font-size: 17px; font-weight: bold;
+           border: 0; border-radius: 10px; background: #fff; color: #1565c0; }
+  button.on { background: #ffd54f; color: #000; }
+  #ok { display: none; background: #0d47a1; padding: 12px; border-radius: 10px; }
+  a { color: #fff; }
+</style>
+</head>
+<body>
+<h2>Через який акаунт Google відкривати облік на цьому телефоні?</h2>
+<p>Подивіться список акаунтів у Chrome (кружечок з фото вгорі на google.com).
+Виберіть, яким за порядком стоїть акаунт, з якого працює облік. Вибір запам'ятовується тільки на цьому телефоні.</p>
+<button data-u="0">1-й (основний)</button>
+<button data-u="1">2-й</button>
+<button data-u="2">3-й</button>
+<button data-u="3">4-й</button>
+<div id="ok">Збережено. <a href="./">Відкрити облік</a></div>
+<script>
+  var cur = 0; try { cur = Number(localStorage.getItem('rrr_u')) || 0; } catch (e) {}
+  document.querySelectorAll('button').forEach(function (b) {
+    if (Number(b.dataset.u) === cur) { b.className = 'on'; }
+    b.onclick = function () {
+      try { localStorage.setItem('rrr_u', b.dataset.u); } catch (e) {}
+      document.querySelectorAll('button').forEach(function (x) { x.className = ''; });
+      b.className = 'on';
+      document.getElementById('ok').style.display = 'block';
+    };
+  });
+</script>
+</body>
+</html>
