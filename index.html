@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Облік RRR</title>
+<meta name="theme-color" content="#1565c0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; font-family: system-ui, sans-serif; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #msg { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+         justify-content: center; gap: 16px; background: #1565c0; color: #fff; text-align: center; padding: 24px; }
+  #msg img { width: 96px; height: 96px; border-radius: 20px; }
+  #msg a { display: none; background: #fff; color: #1565c0; padding: 12px 20px; border-radius: 10px;
+           text-decoration: none; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="msg">
+  <img src="icon-192.png" alt="">
+  <div id="txt">Завантаження…</div>
+  <a id="direct" href="#" target="_blank" rel="noopener">Відкрити напряму</a>
+</div>
+<script src="config.js"></script>
+<script>
+  (function () {
+    var url = window.APP_URL || '';
+    var msg = document.getElementById('msg'), txt = document.getElementById('txt'), direct = document.getElementById('direct');
+    if (!url) { txt.textContent = 'Адресу додатка ще не вставлено в config.js'; return; }
+    direct.href = url;
+    var f = document.createElement('iframe');
+    f.id = 'app';
+    f.src = url;
+    f.allow = 'clipboard-read; clipboard-write; camera; microphone; geolocation';
+    f.onload = function () { msg.style.display = 'none'; };
+    document.body.insertBefore(f, msg);
+    // Якщо за 20 с не відкрилось, показати кнопку для відкриття без обгортки.
+    setTimeout(function () {
+      if (msg.style.display !== 'none') { txt.textContent = 'Додаток довго не відкривається.'; direct.style.display = 'inline-block'; }
+    }, 20000);
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+  })();
+</script>
+</body>
+</html>
