@@ -41,6 +41,10 @@
     setTimeout(function () {
       if (msg.style.display !== 'none') { txt.textContent = 'Додаток довго не відкривається.'; direct.style.display = 'inline-block'; }
     }, 20000);
+    // Кнопка «Оновити» в додатку просить обгортку перезавантажитись.
+    window.addEventListener('message', function (e) {
+      if (e.data === 'rrr-reload' && /\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) { location.reload(); }
+    });
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   })();
 </script>
